@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House of Kati — Boutique Fashion by Ekaterina Ermakova</title>
+  <meta name="description" content="House of Kati е boutique fashion brand с бутикови и лимитирани дамски визии, женствен и модерен стил, онлайн присъствие и предстоящо showroom откриване в София." />
+
+  <!-- След публикуване в GitHub Pages смени <username> и <repo> -->
+  <meta property="og:title" content="House of Kati — Boutique Fashion by Ekaterina Ermakova" />
+  <meta property="og:description" content="Бутикови и лимитирани дамски визии с женствен и модерен стил. House of Kati — boutique fashion brand с предстоящо showroom откриване в София." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:url" content="https://<username>.github.io/<repo>/" />
+  <meta property="og:image" content="https://<username>.github.io/<repo>/kati-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="House of Kati — Екатерина Ермакова" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="House of Kati — Boutique Fashion by Ekaterina Ermakova" />
+  <meta name="twitter:description" content="Бутикови и лимитирани дамски визии с женствен и модерен стил." />
+  <meta name="twitter:image" content="https://<username>.github.io/<repo>/kati-share.jpg" />
+
+  <style>
+    :root{
+      --bg:#07080d;
+      --bg2:#111522;
+      --paper:rgba(255,255,255,.06);
+      --paper2:rgba(255,255,255,.12);
+      --line:rgba(255,255,255,.13);
+      --text:#f5f1ea;
+      --muted:rgba(245,241,234,.74);
+      --gold:#d9b36a;
+      --gold-soft:rgba(217,179,106,.18);
+      --rose:#c98bae;
+      --shadow:0 24px 58px rgba(0,0,0,.42);
+    }
+
+    [data-theme="light"]{
+      --bg:#f8f4ee;
+      --bg2:#fffdf8;
+      --paper:rgba(24,18,12,.05);
+      --paper2:rgba(24,18,12,.09);
+      --line:rgba(24,18,12,.11);
+      --text:#19140f;
+      --muted:rgba(25,20,15,.72);
+      --gold:#ab7d28;
+      --gold-soft:rgba(171,125,40,.15);
+      --rose:#a15a84;
+      --shadow:0 18px 44px rgba(30,22,16,.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      color:var(--text);
+      line-height:1.75;
+      background:
+        radial-gradient(900px 520px at 12% 10%, rgba(217,179,106,.14), transparent 55%),
+        radial-gradient(900px 560px at 88% 15%, rgba(201,139,174,.11), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 16px 72px}
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .kicker{
+      margin:0 0 10px;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      color:var(--muted);
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(32px,4.8vw,58px);
+      line-height:1.02;
+      letter-spacing:.02em;
+      max-width:11ch;
+    }
+
+    .deck{
+      margin:14px 0 0;
+      max-width:68ch;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill, .lang-select{
+      min-height:42px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, var(--paper2), var(--paper));
+      color:var(--text);
+      box-shadow:var(--shadow);
+      font-size:13.5px;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
+
+    .pill{
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:transform .08s ease, border-color .2s ease;
+    }
+    .pill:hover{transform:translateY(-1px);border-color:var(--gold)}
+    .pill:active{transform:translateY(0)}
+    .lang-select{cursor:pointer;appearance:none}
+
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      display:inline-block;background:var(--gold);
+      box-shadow:0 0 0 4px var(--gold-soft);
+    }
+    .dot.rose{
+      background:var(--rose);
+      box-shadow:0 0 0 4px rgba(201,139,174,.18);
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, var(--paper2), var(--paper));
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.06fr .94fr;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:100%;
+    }
+
+    .hero-visual img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      min-height:660px;
+    }
+
+    .hero-badge{
+      position:absolute;
+      left:22px;
+      bottom:22px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(12,12,18,.34);
+      color:#fff;
+      backdrop-filter:blur(10px);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .hero-copy{padding:30px 28px 30px}
+
+    .lead{
+      margin:0 0 18px;
+      font-size:21px;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin:22px 0 12px;
+    }
+
+    .meta-box{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.03);
+    }
+
+    .meta-label{
+      display:block;
+      margin-bottom:6px;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:11px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    .meta-value{font-size:17px}
+
+    article{padding:10px 28px 32px}
+
+    h2{
+      margin:28px 0 10px;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:16px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+
+    p{margin:14px 0;font-size:18px}
+
+    .quote{
+      margin:24px 0;
+      padding:18px 18px 18px 20px;
+      border-left:3px solid var(--gold);
+      border-radius:14px;
+      background:rgba(255,255,255,.04);
+      font-size:20px;
+      font-style:italic;
+    }
+
+    .figure-card{
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.03);
+    }
+
+    .figure-card img{
+      width:100%;
+      height:auto;
+    }
+
+    figcaption{
+      padding:10px 12px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12.5px;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
+
+    .gallery-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin:20px 0;
+    }
+
+    .cta-box{
+      margin-top:26px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.03);
+    }
+
+    .cta-links{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .cta-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:11px 15px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      background:linear-gradient(180deg, var(--paper2), var(--paper));
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:14px;
+      transition:transform .08s ease, border-color .2s ease;
+    }
+    .cta-link:hover{transform:translateY(-1px);border-color:var(--gold)}
+
+    .footer-note{
+      margin-top:28px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-size:13px;
+    }
+
+    audio{display:none}
+
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero-visual img{min-height:480px}
+    }
+
+    @media (max-width:680px){
+      .meta,.gallery-2{grid-template-columns:1fr}
+      .hero-copy, article{padding-left:18px;padding-right:18px}
+      h1{max-width:none}
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <p class="kicker" data-i18n="kicker">Boutique Fashion / Digital Presentation</p>
+        <h1 data-i18n="title">House of Kati</h1>
+        <p class="deck" data-i18n="deck">Бутиков fashion brand с лимитирани дамски визии, женствена естетика и модерно присъствие — създаден от Екатерина Ермакова и насочен към жената, която избира стил с характер.</p>
+      </div>
+
+      <div class="actions">
+        <button class="pill" id="themeBtn" type="button">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="theme">Тема</span>
+        </button>
+
+        <button class="pill" id="musicBtn" type="button">
+          <span class="dot rose" aria-hidden="true"></span>
+          <span id="musicLabel">Музика: OFF</span>
+        </button>
+
+        <select class="lang-select" id="langSelect" aria-label="Language selector">
+          <option value="bg">Български</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="hero-grid">
+        <div class="hero-visual">
+          <img src="kati-portrait.jpg" alt="Екатерина Ермакова — House of Kati" />
+          <div class="hero-badge" data-i18n="badge">Femininity. Limited Editions. Presence.</div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="lead" data-i18n="lead">Има брандове, които продават дрехи. И има брандове, които изграждат настроение, самочувствие и личен почерк. House of Kati принадлежи към вторите.</p>
+
+          <div class="meta">
+            <div class="meta-box">
+              <span class="meta-label" data-i18n="metaBrandLabel">Бранд</span>
+              <span class="meta-value" data-i18n="metaBrandValue">House of Kati</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label" data-i18n="metaConceptLabel">Концепция</span>
+              <span class="meta-value" data-i18n="metaConceptValue">Бутикови и лимитирани дамски визии</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label" data-i18n="metaStyleLabel">Стил</span>
+              <span class="meta-value" data-i18n="metaStyleValue">Женствен, модерен, селектиран</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label" data-i18n="metaLocationLabel">Следваща стъпка</span>
+              <span class="meta-value" data-i18n="metaLocationValue">Showroom в София</span>
+            </div>
+          </div>
+
+          <p data-i18n="intro1">Създаден с ясно boutique позициониране, House of Kati развива идея за лимитирана мода с подбрани модели от Турция, насочени към жени с усет към силуета, детайла и присъствието.</p>
+          <p data-i18n="intro2">Зад проекта стои Екатерина Ермакова — лице с разпознаваем обществен образ, отличено с короната „Лейди България Европа“, което придава на бранда допълнителна визуална стойност, публичност и уверен характер. :contentReference[oaicite:1]{index=1}</p>
+        </div>
+      </div>
+
+      <article>
+        <figure class="figure-card">
+          <img src="houseofkati-brand.jpg" alt="House of Kati brand identity" loading="lazy" />
+          <figcaption data-i18n="caption1">Име, което звучи като пространство за стил, а не просто като търговска марка.</figcaption>
+        </figure>
+
+        <h2 data-i18n="section1Title">House of Kati: boutique identity with fashion intent</h2>
+        <p data-i18n="section1P1">House of Kati не се позиционира като масов онлайн магазин, а като boutique fashion brand с характер. Това е важната разлика. Тук не става дума за количество, а за селекция. Не за шум, а за естетика. Не за анонимна тенденция, а за внимателно подбрана визия, която подчертава женствеността по съвременен и уверен начин.</p>
+        <p data-i18n="section1P2">Концепцията за лимитирани дамски модели създава усещане за ексклузивност — нещо все по-ценно в дигиталната среда, където клиентът търси не просто продукт, а усещане за различимост. Именно тук House of Kati има потенциал да се открои силно.</p>
+
+        <div class="quote" data-i18n="quote">Стилът тук не е просто визия. Той е селекция, отношение и разпознаваема женска енергия.</div>
+
+        <figure class="figure-card">
+          <img src="houseofkati-showroom.jpg" alt="Showroom interior of House of Kati" loading="lazy" />
+          <figcaption data-i18n="caption2">Интериор, който говори за лично отношение, вкус и boutique атмосфера.</figcaption>
+        </figure>
+
+        <h2 data-i18n="section2Title">A showroom in Sofia, a digital presence with direction</h2>
+        <p data-i18n="section2P1">Подготовката на онлайн присъствието и предстоящото откриване на showroom в София маркират следващата логична фаза от развитието на бранда. Това означава преминаване от идея и селекция към цялостно модно преживяване — едновременно дигитално и физическо.</p>
+        <p data-i18n="section2P2">Този модел на присъствие работи особено добре при boutique fashion positioning: социалните мрежи изграждат желанието, а showroom пространството го материализира. Така House of Kati може да се превърне не просто в място за покупка, а в разпознаваема стилова среда.</p>
+
+        <div class="gallery-2" aria-label="Gallery">
+          <figure class="figure-card">
+            <img src="kati-ladybulgaria-group.jpg" alt="Екатерина Ермакова с участнички от конкурса" loading="lazy" />
+            <figcaption data-i18n="caption3">Публично присъствие, което добавя разпознаваемост и медиен контекст на бранда.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <img src="kati-crown-medals.jpg" alt="Екатерина Ермакова с корона и медали" loading="lazy" />
+            <figcaption data-i18n="caption4">Корона, спортна дисциплина и визуална увереност — образ с ясна сила и запомнящо се внушение.</figcaption>
+          </figure>
+        </div>
+
+        <h2 data-i18n="section3Title">The woman behind the brand</h2>
+        <p data-i18n="section3P1">Личността на Екатерина Ермакова дава на House of Kati допълнителна дълбочина. Тя носи едновременно сценично присъствие, фитнес дисциплина, женствена сила и съвременен дигитален образ. Това не е случаен фон към бранда, а силен капитал за позициониране.</p>
+        <p data-i18n="section3P2">Когато една жена изгражда модна линия през собственото си присъствие, тя не просто показва продукти — тя създава доверие, характер и тон. House of Kati има именно това предимство: бранд с лице, което вече комуникира увереност, естетика и амбиция.</p>
+
+        <h2 data-i18n="section4Title">Selected fashion from Turkey, curated for a modern feminine silhouette</h2>
+        <p data-i18n="section4P1">Работата с подбрани модели от Турция отваря възможност за ясно модно профилиране — визии, които носят актуалност, силуетна женственост и усещане за добре балансиран boutique selection. Това е подход, който може да изгради лоялна аудитория, ако бъде представен с последователен визуален език.</p>
+        <p data-i18n="section4P2">Тук ключът е в курирането. Не всяка дреха трябва да е „още един артикул“. Всяка визия трябва да изглежда като част от почерка на House of Kati — разпознаваема, лимитирана и желана.</p>
+
+        <h2 data-i18n="section5Title">A brand with boutique potential</h2>
+        <p data-i18n="section5P1">House of Kati влиза в модното пространство с ясна посока: бутикова селекция, ограничени серии, женствен и модерен стил, визуална идентичност и лице, което вече носи обществено внимание. Това дава добра основа за силен дигитален старт.</p>
+        <p data-i18n="section5P2">В най-силната си форма брандът може да бъде възприеман не просто като fashion boutique, а като стилова среда за жени, които искат да изглеждат селектирани, уверени и различими — без излишен шум, но с категорично присъствие.</p>
+
+        <div class="cta-box">
+          <h2 data-i18n="ctaTitle">Official social presence</h2>
+          <p data-i18n="ctaText">House of Kati развива своето дигитално присъствие и комуникация в социалните мрежи. Това са основните канали към момента:</p>
+          <div class="cta-links">
+            <a class="cta-link" href="https://www.instagram.com/houseofkati.boutique?igsh=MXJhd29qcjVrNnhvcA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="cta-link" href="https://www.facebook.com/people/House-of-Kati/61579575077181/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+
+        <p class="footer-note" data-i18n="footer">Проектът е подготвен като самостоятелна HTML страница за GitHub Pages, с поддръжка на музика, смяна на тема, превключване на езика и социално споделяне.</p>
+      </article>
+    </section>
+  </div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const music = document.getElementById('bgMusic');
+    const langSelect = document.getElementById('langSelect');
+
+    const storedTheme = localStorage.getItem('houseofkati-theme');
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+      body.setAttribute('data-theme', storedTheme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const next = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('houseofkati-theme', next);
+    });
+
+    let musicReady = true;
+    music.addEventListener('error', () => { musicReady = false; });
+
+    function updateMusicLabel(isPlaying){
+      const lang = langSelect.value;
+      const labels = {
+        bg: isPlaying ? 'Музика: ON' : 'Музика: OFF',
+        en: isPlaying ? 'Music: ON' : 'Music: OFF'
+      };
+      musicLabel.textContent = labels[lang] || labels.bg;
+    }
+
+    musicBtn.addEventListener('click', async () => {
+      if (!musicReady) {
+        alert(langSelect.value === 'bg'
+          ? 'Не намирам song.mp3. Добави файла в същата папка като HTML файла.'
+          : 'song.mp3 was not found in the same folder as the HTML file.');
+        return;
+      }
+      try{
+        if (music.paused) {
+          await music.play();
+          updateMusicLabel(true);
+        } else {
+          music.pause();
+          updateMusicLabel(false);
+        }
+      } catch(err){
+        alert(langSelect.value === 'bg'
+          ? 'Браузърът блокира звука. Натисни бутона отново.'
+          : 'The browser blocked audio playback. Press the button again.');
+      }
+    });
+
+    const translations = {
+      bg: {
+        kicker:'Boutique Fashion / Digital Presentation',
+        title:'House of Kati',
+        deck:'Бутиков fashion brand с лимитирани дамски визии, женствена естетика и модерно присъствие — създаден от Екатерина Ермакова и насочен към жената, която избира стил с характер.',
+        theme:'Тема',
+        badge:'Femininity. Limited Editions. Presence.',
+        lead:'Има брандове, които продават дрехи. И има брандове, които изграждат настроение, самочувствие и личен почерк. House of Kati принадлежи към вторите.',
+        metaBrandLabel:'Бранд',
+        metaBrandValue:'House of Kati',
+        metaConceptLabel:'Концепция',
+        metaConceptValue:'Бутикови и лимитирани дамски визии',
+        metaStyleLabel:'Стил',
+        metaStyleValue:'Женствен, модерен, селектиран',
+        metaLocationLabel:'Следваща стъпка',
+        metaLocationValue:'Showroom в София',
+        intro1:'Създаден с ясно boutique позициониране, House of Kati развива идея за лимитирана мода с подбрани модели от Турция, насочени към жени с усет към силуета, детайла и присъствието.',
+        intro2:'Зад проекта стои Екатерина Ермакова — лице с разпознаваем обществен образ, отличено с короната „Лейди България Европа“, което придава на бранда допълнителна визуална стойност, публичност и уверен характер.',
+        caption1:'Име, което звучи като пространство за стил, а не просто като търговска марка.',
+        section1Title:'House of Kati: boutique идентичност с модно намерение',
+        section1P1:'House of Kati не се позиционира като масов онлайн магазин, а като boutique fashion brand с характер. Това е важната разлика. Тук не става дума за количество, а за селекция. Не за шум, а за естетика. Не за анонимна тенденция, а за внимателно подбрана визия, която подчертава женствеността по съвременен и уверен начин.',
+        section1P2:'Концепцията за лимитирани дамски модели създава усещане за ексклузивност — нещо все по-ценно в дигиталната среда, където клиентът търси не просто продукт, а усещане за различимост. Именно тук House of Kati има потенциал да се открои силно.',
+        quote:'Стилът тук не е просто визия. Той е селекция, отношение и разпознаваема женска енергия.',
+        caption2:'Интериор, който говори за лично отношение, вкус и boutique атмосфера.',
+        section2Title:'Showroom в София и дигитално присъствие с посока',
+        section2P1:'Подготовката на онлайн присъствието и предстоящото откриване на showroom в София маркират следващата логична фаза от развитието на бранда. Това означава преминаване от идея и селекция към цялостно модно преживяване — едновременно дигитално и физическо.',
+        section2P2:'Този модел на присъствие работи особено добре при boutique fashion positioning: социалните мрежи изграждат желанието, а showroom пространството го материализира. Така House of Kati може да се превърне не просто в място за покупка, а в разпознаваема стилова среда.',
+        caption3:'Публично присъствие, което добавя разпознаваемост и медиен контекст на бранда.',
+        caption4:'Корона, спортна дисциплина и визуална увереност — образ с ясна сила и запомнящо се внушение.',
+        section3Title:'Жената зад бранда',
+        section3P1:'Личността на Екатерина Ермакова дава на House of Kati допълнителна дълбочина. Тя носи едновременно сценично присъствие, фитнес дисциплина, женствена сила и съвременен дигитален образ. Това не е случаен фон към бранда, а силен капитал за позициониране.',
+        section3P2:'Когато една жена изгражда модна линия през собственото си присъствие, тя не просто показва продукти — тя създава доверие, характер и тон. House of Kati има именно това предимство: бранд с лице, което вече комуникира увереност, естетика и амбиция.',
+        section4Title:'Подбрана мода от Турция, курирана за модерния женски силует',
+        section4P1:'Работата с подбрани модели от Турция отваря възможност за ясно модно профилиране — визии, които носят актуалност, силуетна женственост и усещане за добре балансиран boutique selection. Това е подход, който може да изгради лоялна аудитория, ако бъде представен с последователен визуален език.',
+        section4P2:'Тук ключът е в курирането. Не всяка дреха трябва да е „още един артикул“. Всяка визия трябва да изглежда като част от почерка на House of Kati — разпознаваема, лимитирана и желана.',
+        section5Title:'Бранд с boutique потенциал',
+        section5P1:'House of Kati влиза в модното пространство с ясна посока: бутикова селекция, ограничени серии, женствен и модерен стил, визуална идентичност и лице, което вече носи обществено внимание. Това дава добра основа за силен дигитален старт.',
+        section5P2:'В най-силната си форма брандът може да бъде възприеман не просто като fashion boutique, а като стилова среда за жени, които искат да изглеждат селектирани, уверени и различими — без излишен шум, но с категорично присъствие.',
+        ctaTitle:'Официално социално присъствие',
+        ctaText:'House of Kati развива своето дигитално присъствие и комуникация в социалните мрежи. Това са основните канали към момента:',
+        footer:'Проектът е подготвен като самостоятелна HTML страница за GitHub Pages, с поддръжка на музика, смяна на тема, превключване на езика и социално споделяне.'
+      },
+      en: {
+        kicker:'Boutique Fashion / Digital Presentation',
+        title:'House of Kati',
+        deck:'A boutique fashion brand with limited women’s looks, feminine aesthetics, and contemporary presence — created by Ekaterina Ermakova for women who choose style with character.',
+        theme:'Theme',
+        badge:'Femininity. Limited Editions. Presence.',
+        lead:'Some brands sell clothes. Others create atmosphere, confidence, and a recognizable personal signature. House of Kati belongs to the latter.',
+        metaBrandLabel:'Brand',
+        metaBrandValue:'House of Kati',
+        metaConceptLabel:'Concept',
+        metaConceptValue:'Boutique and limited women’s looks',
+        metaStyleLabel:'Style',
+        metaStyleValue:'Feminine, modern, curated',
+        metaLocationLabel:'Next step',
+        metaLocationValue:'Showroom in Sofia',
+        intro1:'Built with a clear boutique positioning, House of Kati develops a fashion idea centered on limited collections and carefully selected models from Turkey, aimed at women with a refined eye for silhouette, detail, and presence.',
+        intro2:'Behind the project stands Ekaterina Ermakova — a public-facing personality and winner of the “Lady Bulgaria Europe” crown, adding visibility, image value, and confident identity to the brand.',
+        caption1:'A name that sounds like a space for style, not merely a label.',
+        section1Title:'House of Kati: boutique identity with fashion intent',
+        section1P1:'House of Kati is not positioned as a mass online shop, but as a boutique fashion brand with character. That is the key difference. The focus here is not volume, but selection. Not noise, but aesthetics. Not anonymous trend-following, but carefully chosen looks that express femininity in a contemporary and confident way.',
+        section1P2:'The concept of limited women’s styles creates a sense of exclusivity — increasingly valuable in the digital environment, where clients seek not only a product, but distinction. This is precisely where House of Kati has strong potential to stand out.',
+        quote:'Style here is not just appearance. It is selection, attitude, and a recognizable feminine energy.',
+        caption2:'An interior that speaks of personal taste, boutique atmosphere, and visual care.',
+        section2Title:'A showroom in Sofia, a digital presence with direction',
+        section2P1:'The preparation of an online presence and the upcoming opening of a showroom in Sofia mark the next logical stage in the development of the brand. It signals a move from concept and selection toward a complete fashion experience — both digital and physical.',
+        section2P2:'This model of presence works especially well for boutique fashion positioning: social media creates desire, while the showroom gives it form. In that sense, House of Kati can become not simply a point of purchase, but a recognizable style environment.',
+        caption3:'Public visibility that adds media context and recognizability to the brand.',
+        caption4:'A crown, athletic discipline, and visual confidence — an image with memorable strength.',
+        section3Title:'The woman behind the brand',
+        section3P1:'Ekaterina Ermakova gives House of Kati additional depth. She carries stage presence, fitness discipline, feminine strength, and a contemporary digital image at once. This is not incidental background to the brand, but a real positioning asset.',
+        section3P2:'When a woman builds a fashion line through her own presence, she does not merely present products — she creates trust, character, and tone. That is one of House of Kati’s strongest advantages: a brand with a face that already communicates confidence, aesthetics, and ambition.',
+        section4Title:'Selected fashion from Turkey, curated for a modern feminine silhouette',
+        section4P1:'Working with selected models from Turkey opens the possibility for clear fashion profiling — looks that carry relevance, silhouette-driven femininity, and the feeling of a balanced boutique selection. This approach can build a loyal audience when presented through a consistent visual language.',
+        section4P2:'The key is curation. Not every garment should feel like just another item. Each look should appear as part of the House of Kati signature — recognizable, limited, and desirable.',
+        section5Title:'A brand with boutique potential',
+        section5P1:'House of Kati enters the fashion space with a defined direction: curated boutique selection, limited editions, feminine and modern style, visual identity, and a founder image that already draws public attention. That creates a strong basis for a compelling digital launch.',
+        section5P2:'At its strongest, the brand can be perceived not merely as a fashion boutique, but as a style environment for women who want to look curated, confident, and distinct — without excess noise, yet with unmistakable presence.',
+        ctaTitle:'Official social presence',
+        ctaText:'House of Kati is building its digital communication and audience through social media. These are the main channels at the moment:',
+        footer:'This project is prepared as a standalone HTML page for GitHub Pages, with music support, theme switching, language toggle, and social sharing.'
+      }
+    };
+
+    function applyLanguage(lang){
+      const dict = translations[lang] || translations.bg;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const key = node.getAttribute('data-i18n');
+        if (dict[key]) node.textContent = dict[key];
+      });
+      localStorage.setItem('houseofkati-lang', lang);
+      updateMusicLabel(!music.paused);
+    }
+
+    const storedLang = localStorage.getItem('houseofkati-lang') || 'bg';
+    langSelect.value = storedLang;
+    applyLanguage(storedLang);
+
+    langSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+  </script>
+</body>
+</html>
